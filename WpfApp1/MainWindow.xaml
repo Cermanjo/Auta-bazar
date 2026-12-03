@@ -9,11 +9,10 @@
         <SolidColorBrush x:Key="InkBrush" Color="#172B4D"/>
         <SolidColorBrush x:Key="MutedBrush" Color="#718096"/>
         <SolidColorBrush x:Key="AccentBrush" Color="#4F46E5"/>
-        <SolidColorBrush x:Key="LineBrush" Color="#E5EAF2"/>
 
         <Style x:Key="InputStyle" TargetType="TextBox">
-            <Setter Property="Height" Value="44"/>
-            <Setter Property="Padding" Value="12,8"/>
+            <Setter Property="Height" Value="52"/>
+            <Setter Property="Padding" Value="12,2"/>
             <Setter Property="FontSize" Value="14"/>
             <Setter Property="Foreground" Value="{StaticResource InkBrush}"/>
             <Setter Property="Background" Value="#F8FAFC"/>
@@ -123,88 +122,129 @@
             </DockPanel>
         </Border>
 
-        <Grid Grid.Row="1" Margin="28,24">
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="2*"/>
-                <ColumnDefinition Width="24"/>
-                <ColumnDefinition Width="340"/>
-            </Grid.ColumnDefinitions>
-
-            <Border Grid.Column="0" Background="White" CornerRadius="14" Padding="22">
-                <Border.Effect>
-                    <DropShadowEffect Color="#1A2B4D" Opacity="0.08" BlurRadius="22" ShadowDepth="3"/>
-                </Border.Effect>
-                <Grid>
-                    <Grid.RowDefinitions>
-                        <RowDefinition Height="Auto"/>
-                        <RowDefinition Height="*"/>
-                        <RowDefinition Height="Auto"/>
-                    </Grid.RowDefinitions>
-                    <StackPanel Grid.Row="0" Margin="0,0,0,18">
-                        <TextBlock Text="Inventář vozů" FontSize="20" FontWeight="Bold" Foreground="{StaticResource InkBrush}"/>
-                        <TextBlock Text="Vyberte vůz pro úpravu nebo odstranění" FontSize="13" Foreground="{StaticResource MutedBrush}" Margin="0,5,0,0"/>
-                    </StackPanel>
-
-                    <DataGrid Grid.Row="1"
-                              ItemsSource="{Binding Cars}"
-                              SelectedItem="{Binding SelectedCar, Mode=TwoWay}"
-                              AutoGenerateColumns="False" CanUserAddRows="False"
-                              IsReadOnly="True" SelectionMode="Single" SelectionUnit="FullRow"
-                              HeadersVisibility="Column" GridLinesVisibility="None"
-                              RowBackground="White" AlternatingRowBackground="#FAFBFD"
-                              Background="White" BorderThickness="0"
-                              HorizontalGridLinesBrush="#F0F3F7" VerticalGridLinesBrush="Transparent">
-                        <DataGrid.Columns>
-                            <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="55"/>
-                            <DataGridTextColumn Header="Značka a model" Binding="{Binding Name}" Width="*"/>
-                            <DataGridTextColumn Header="Cena" Binding="{Binding Price, StringFormat={}{0:N2}}" Width="120"/>
-                            <DataGridTextColumn Header="Najeto (km)" Binding="{Binding Mileage, StringFormat={}{0:N0}}" Width="120"/>
-                        </DataGrid.Columns>
-                    </DataGrid>
-
-                    <Border Grid.Row="2" Background="#F8FAFC" CornerRadius="8" Padding="12" Margin="0,16,0,0">
-                        <TextBlock Text="{Binding StatusMessage}" Foreground="#475569" TextWrapping="Wrap"/>
+        <TabControl Grid.Row="1" Margin="28,18" Background="Transparent" BorderThickness="0">
+            <TabItem Header="Inventář vozů" Padding="16,8">
+                <Grid Margin="8,14">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="2*"/>
+                        <ColumnDefinition Width="20"/>
+                        <ColumnDefinition Width="360"/>
+                    </Grid.ColumnDefinitions>
+                    <Border Grid.Column="0" Background="White" CornerRadius="14" Padding="20">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="*"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+                            <StackPanel Margin="0,0,0,14">
+                                <TextBlock Text="Aktuální nabídka" FontSize="20" FontWeight="Bold" Foreground="{StaticResource InkBrush}"/>
+                                <TextBlock Text="Vyberte vůz pro úpravu, prodej nebo odstranění" FontSize="13" Foreground="{StaticResource MutedBrush}" Margin="0,5,0,0"/>
+                            </StackPanel>
+                            <DataGrid Grid.Row="1" ItemsSource="{Binding Cars}" SelectedItem="{Binding SelectedCar, Mode=TwoWay}"
+                                      AutoGenerateColumns="False" CanUserAddRows="False" IsReadOnly="True"
+                                      SelectionMode="Single" SelectionUnit="FullRow" HeadersVisibility="Column" GridLinesVisibility="None"
+                                      RowBackground="White" AlternatingRowBackground="#FAFBFD" Background="White" BorderThickness="0"
+                                      HorizontalGridLinesBrush="#F0F3F7" VerticalGridLinesBrush="Transparent">
+                                <DataGrid.Columns>
+                                    <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="50"/>
+                                    <DataGridTextColumn Header="Značka a model" Binding="{Binding Name}" Width="*"/>
+                                    <DataGridTextColumn Header="Rok" Binding="{Binding Year}" Width="65"/>
+                                    <DataGridTextColumn Header="Palivo" Binding="{Binding FuelType}" Width="90"/>
+                                    <DataGridTextColumn Header="Cena" Binding="{Binding Price, StringFormat={}{0:N0} Kč}" Width="105"/>
+                                    <DataGridTextColumn Header="Najeto" Binding="{Binding Mileage, StringFormat={}{0:N0} km}" Width="100"/>
+                                </DataGrid.Columns>
+                            </DataGrid>
+                            <Border Grid.Row="2" Background="#F8FAFC" CornerRadius="8" Padding="12" Margin="0,14,0,0">
+                                <TextBlock Text="{Binding StatusMessage}" Foreground="#475569" TextWrapping="Wrap"/>
+                            </Border>
+                        </Grid>
+                    </Border>
+                    <Border Grid.Column="2" Background="White" CornerRadius="14" Padding="18">
+                        <ScrollViewer VerticalScrollBarVisibility="Auto">
+                            <StackPanel>
+                                <TextBlock Text="Detail vozu" FontSize="20" FontWeight="Bold" Foreground="{StaticResource InkBrush}"/>
+                                <TextBlock Text="Vyplňte údaje vozu nebo vyberte záznam v tabulce." FontSize="13" Foreground="{StaticResource MutedBrush}" TextWrapping="Wrap" Margin="0,5,0,16"/>
+                                <TextBlock Text="Značka a model"/><TextBox Style="{StaticResource InputStyle}" Margin="0,4,0,10" Text="{Binding CarName, UpdateSourceTrigger=PropertyChanged}"/>
+                                <TextBlock Text="Cena (Kč)"/><TextBox Style="{StaticResource InputStyle}" Margin="0,4,0,10" Text="{Binding CarPrice, UpdateSourceTrigger=PropertyChanged}"/>
+                                <TextBlock Text="Najeto (km)"/><TextBox Style="{StaticResource InputStyle}" Margin="0,4,0,10" Text="{Binding CarMileage, UpdateSourceTrigger=PropertyChanged}"/>
+                                <TextBlock Text="Rok výroby"/><TextBox Style="{StaticResource InputStyle}" Margin="0,4,0,10" Text="{Binding CarYear, UpdateSourceTrigger=PropertyChanged}"/>
+                                <TextBlock Text="Palivo"/>
+                                <ComboBox SelectedValue="{Binding FuelType, UpdateSourceTrigger=PropertyChanged}" SelectedValuePath="Content" Height="48" Margin="0,4,0,10" Padding="10,4" FontSize="14">
+                                    <ComboBoxItem Content="Benzín"/>
+                                    <ComboBoxItem Content="Nafta"/>
+                                    <ComboBoxItem Content="Hybrid"/>
+                                    <ComboBoxItem Content="Elektřina"/>
+                                    <ComboBoxItem Content="LPG"/>
+                                    <ComboBoxItem Content="CNG"/>
+                                </ComboBox>
+                                <TextBlock Text="Převodovka"/>
+                                <ComboBox SelectedValue="{Binding Transmission, UpdateSourceTrigger=PropertyChanged}" SelectedValuePath="Content" Height="48" Margin="0,4,0,10" Padding="10,4" FontSize="14">
+                                    <ComboBoxItem Content="Manuální"/>
+                                    <ComboBoxItem Content="Automatická"/>
+                                    <ComboBoxItem Content="Automatická DSG"/>
+                                    <ComboBoxItem Content="Automatická e-CVT"/>
+                                </ComboBox>
+                                <TextBlock Text="Barva"/><TextBox Style="{StaticResource InputStyle}" Margin="0,4,0,10" Text="{Binding Color, UpdateSourceTrigger=PropertyChanged}"/>
+                                <TextBlock Text="Popis / poznámka"/><TextBox Style="{StaticResource InputStyle}" Height="76" Margin="0,4,0,14" Text="{Binding Description, UpdateSourceTrigger=PropertyChanged}" TextWrapping="Wrap" AcceptsReturn="True" VerticalContentAlignment="Top"/>
+                                <Button Content="＋  Přidat nový vůz" Command="{Binding AddCarCommand}" Style="{StaticResource PrimaryButtonStyle}" Margin="0,0,0,8"/>
+                                <Button Content="Uložit změny" Command="{Binding UpdateCarCommand}" Style="{StaticResource SecondaryButtonStyle}" Margin="0,0,0,8"/>
+                                <Button Content="Odstranit vybraný vůz" Command="{Binding DeleteCarCommand}" Style="{StaticResource DangerButtonStyle}" Margin="0,0,0,16"/>
+                            </StackPanel>
+                        </ScrollViewer>
                     </Border>
                 </Grid>
-            </Border>
-
-            <Border Grid.Column="2" Background="White" CornerRadius="14" Padding="22">
-                <Border.Effect>
-                    <DropShadowEffect Color="#1A2B4D" Opacity="0.08" BlurRadius="22" ShadowDepth="3"/>
-                </Border.Effect>
-                <Grid>
-                    <Grid.RowDefinitions>
-                        <RowDefinition Height="Auto"/>
-                        <RowDefinition Height="Auto"/>
-                        <RowDefinition Height="Auto"/>
-                        <RowDefinition Height="Auto"/>
-                        <RowDefinition Height="Auto"/>
-                        <RowDefinition Height="Auto"/>
-                        <RowDefinition Height="Auto"/>
-                        <RowDefinition Height="*"/>
-                    </Grid.RowDefinitions>
-                    <TextBlock Grid.Row="0" Text="Detail vozu" FontSize="20" FontWeight="Bold" Foreground="{StaticResource InkBrush}"/>
-                    <TextBlock Grid.Row="1" Text="Vyplňte údaje nového vozu, nebo vyberte záznam v tabulce." FontSize="13" Foreground="{StaticResource MutedBrush}" TextWrapping="Wrap" Margin="0,6,0,22"/>
-
-                    <StackPanel Grid.Row="2" Margin="0,0,0,16">
-                        <TextBlock Text="Značka a model" FontSize="13" FontWeight="SemiBold" Foreground="#475569" Margin="0,0,0,7"/>
-                        <TextBox Style="{StaticResource InputStyle}" Text="{Binding CarName, UpdateSourceTrigger=PropertyChanged}"/>
-                    </StackPanel>
-                    <StackPanel Grid.Row="3" Margin="0,0,0,16">
-                        <TextBlock Text="Cena (CZK/USD)" FontSize="13" FontWeight="SemiBold" Foreground="#475569" Margin="0,0,0,7"/>
-                        <TextBox Style="{StaticResource InputStyle}" Text="{Binding CarPrice, UpdateSourceTrigger=PropertyChanged}"/>
-                    </StackPanel>
-                    <StackPanel Grid.Row="4" Margin="0,0,0,24">
-                        <TextBlock Text="Najeto (km)" FontSize="13" FontWeight="SemiBold" Foreground="#475569" Margin="0,0,0,7"/>
-                        <TextBox Style="{StaticResource InputStyle}" Text="{Binding CarMileage, UpdateSourceTrigger=PropertyChanged}"/>
-                    </StackPanel>
-
-                    <Button Grid.Row="5" Content="＋  Přidat nový vůz" Command="{Binding AddCarCommand}" Style="{StaticResource PrimaryButtonStyle}" Margin="0,0,0,10"/>
-                    <Button Grid.Row="6" Content="Uložit změny" Command="{Binding UpdateCarCommand}" Style="{StaticResource SecondaryButtonStyle}" Margin="0,0,0,10"/>
-                    <Button Grid.Row="7" Content="Odstranit vybraný vůz" Command="{Binding DeleteCarCommand}" Style="{StaticResource DangerButtonStyle}" VerticalAlignment="Top"/>
-                </Grid>
-            </Border>
-        </Grid>
+            </TabItem>
+            <TabItem Header="Prodeje" Padding="16,8">
+                <Border Margin="8,14" Background="White" CornerRadius="14" Padding="18">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="3*"/>
+                            <ColumnDefinition Width="24"/>
+                            <ColumnDefinition Width="340"/>
+                        </Grid.ColumnDefinitions>
+                        <Grid Grid.Column="0">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="*"/>
+                            </Grid.RowDefinitions>
+                            <StackPanel Margin="0,0,0,16">
+                                <TextBlock Text="Historie prodejů" FontSize="20" FontWeight="Bold" Foreground="{StaticResource InkBrush}"/>
+                                <TextBlock Text="Přehled prodaných vozů, kupujících a realizovaných cen" FontSize="13" Foreground="{StaticResource MutedBrush}" Margin="0,5,0,0"/>
+                            </StackPanel>
+                            <DataGrid Grid.Row="1" ItemsSource="{Binding Sales}" AutoGenerateColumns="False" CanUserAddRows="False" IsReadOnly="True"
+                                      HeadersVisibility="Column" GridLinesVisibility="None" RowBackground="White" AlternatingRowBackground="#FAFBFD"
+                                      Background="White" BorderThickness="0" HorizontalGridLinesBrush="#F0F3F7" VerticalGridLinesBrush="Transparent">
+                                <DataGrid.Columns>
+                                    <DataGridTextColumn Header="Datum" Binding="{Binding SaleDate, StringFormat={}{0:dd.MM.yyyy HH:mm}}" Width="135"/>
+                                    <DataGridTextColumn Header="Vůz" Binding="{Binding Car.Name}" Width="*"/>
+                                    <DataGridTextColumn Header="Jméno" Binding="{Binding BuyerFirstName}" Width="100"/>
+                                    <DataGridTextColumn Header="Příjmení" Binding="{Binding BuyerLastName}" Width="115"/>
+                                    <DataGridTextColumn Header="Telefon" Binding="{Binding BuyerPhone}" Width="115"/>
+                                    <DataGridTextColumn Header="Cena" Binding="{Binding SoldPrice, StringFormat={}{0:N0} Kč}" Width="110"/>
+                                </DataGrid.Columns>
+                            </DataGrid>
+                        </Grid>
+                        <Border Grid.Column="2" Background="#F8FAFC" CornerRadius="12" Padding="18">
+                            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                                <StackPanel>
+                                    <TextBlock Text="Zaznamenat prodej" FontSize="20" FontWeight="Bold" Foreground="{StaticResource InkBrush}"/>
+                                    <TextBlock Text="Vyberte vůz a vyplňte údaje kupujícího." FontSize="13" Foreground="{StaticResource MutedBrush}" TextWrapping="Wrap" Margin="0,5,0,16"/>
+                                    <TextBlock Text="Vůz *"/>
+                                    <ComboBox ItemsSource="{Binding Cars}" SelectedItem="{Binding SelectedCar, Mode=TwoWay}" DisplayMemberPath="Name"
+                                              Height="48" Margin="0,4,0,12" Padding="10,4" FontSize="14"/>
+                                    <TextBlock Text="Jméno kupujícího *"/><TextBox Style="{StaticResource InputStyle}" Margin="0,4,0,10" Text="{Binding BuyerFirstName, UpdateSourceTrigger=PropertyChanged}"/>
+                                    <TextBlock Text="Příjmení kupujícího *"/><TextBox Style="{StaticResource InputStyle}" Margin="0,4,0,10" Text="{Binding BuyerLastName, UpdateSourceTrigger=PropertyChanged}"/>
+                                    <TextBlock Text="Telefon kupujícího *"/><TextBox Style="{StaticResource InputStyle}" Margin="0,4,0,10" Text="{Binding BuyerPhone, UpdateSourceTrigger=PropertyChanged}"/>
+                                    <TextBlock Text="Prodejní cena (Kč) *"/><TextBox Style="{StaticResource InputStyle}" Margin="0,4,0,14" Text="{Binding SoldPrice, UpdateSourceTrigger=PropertyChanged}"/>
+                                    <Button Content="Zaznamenat prodej" Command="{Binding SellCarCommand}" Style="{StaticResource PrimaryButtonStyle}"/>
+                                </StackPanel>
+                            </ScrollViewer>
+                        </Border>
+                    </Grid>
+                </Border>
+            </TabItem>
+        </TabControl>
 
         <Border Grid.Row="2" Background="White" BorderBrush="#E5EAF2" BorderThickness="0,1,0,0" Padding="28,12">
             <TextBlock Text="Offline inventář • Data uložena místně v SQLite" FontSize="12" Foreground="{StaticResource MutedBrush}"/>
